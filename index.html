@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Glossary</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="header">
+      <h1>Cyber Glossary</h1>
+      <p class="subtitle">Search any cybersecurity term for an instant AI-powered breakdown.</p>
+    </div>
+
+    <div class="search-section">
+      <div class="search-bar">
+        <input type="text" id="termInput" placeholder="e.g. SQL injection, zero-day, MITM attack..." />
+        <button id="searchBtn">Search</button>
+      </div>
+      <div class="suggestions">
+        <span class="suggestion-label">Try:</span>
+        <button class="suggestion-pill" onclick="quickSearch('Phishing')">Phishing</button>
+        <button class="suggestion-pill" onclick="quickSearch('Zero-day')">Zero-day</button>
+        <button class="suggestion-pill" onclick="quickSearch('Ransomware')">Ransomware</button>
+        <button class="suggestion-pill" onclick="quickSearch('MITM Attack')">MITM Attack</button>
+        <button class="suggestion-pill" onclick="quickSearch('SQL Injection')">SQL Injection</button>
+        <button class="suggestion-pill" onclick="quickSearch('Firewall')">Firewall</button>
+      </div>
+    </div>
+
+    <div class="result-section" id="result" style="display:none;">
+      <div class="result-card">
+
+        <div class="card-header">
+          <h2 id="termTitle"></h2>
+          <div class="term-category" id="termCategory"></div>
+        </div>
+
+        <div class="definition-block">
+          <div class="block-label">Plain English</div>
+          <p id="plainEnglish"></p>
+        </div>
+
+        <div class="definition-block">
+          <div class="block-label">Technical Definition</div>
+          <p id="technicalDef"></p>
+        </div>
+
+        <div class="definition-block">
+          <div class="block-label">Real-World Example</div>
+          <p id="realWorld"></p>
+        </div>
+
+        <div class="definition-block">
+          <div class="block-label">Related Terms</div>
+          <div id="relatedTerms" class="related-tags"></div>
+        </div>
+
+        <div class="definition-block">
+          <div class="block-label">Threat Level</div>
+          <div id="threatLevel" class="threat-bar-wrap">
+            <div class="threat-bar" id="threatBar"></div>
+            <span id="threatLabel"></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="loading" id="loading" style="display:none;">
+      <div class="loading-dots">
+        <span></span><span></span><span></span>
+      </div>
+      <p>Analyzing term...</p>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
